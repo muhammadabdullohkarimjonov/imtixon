@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row">
+
+<div class="col-md-6">
+
+    <img src="{{ food.image.url }}"
+         class="img-fluid rounded shadow">
+
+</div>
+
+<div class="col-md-6">
+
+    <h1>{{ food.name }}</h1>
+
+    <h3 class="text-success">
+        {{ food.price }} so'm
+    </h3>
+
+    <hr>
+
+    <p>
+        <strong>Kategoriya:</strong>
+        {{ food.category }}
+    </p>
+
+    <p>
+        <strong>Tarkibi:</strong><br>
+        {{ food.ingredients }}
+    </p>
+
+    <p>
+        <strong>Tavsifi:</strong><br>
+        {{ food.description }}
+    </p>
+
+    <p>
+        <strong>Qo'shilgan sana:</strong>
+        {{ food.created_at }}
+    </p>
+
+</div>
+
+</div>
+
+<hr class="my-5">
+
+<h3>💬 Izoh qoldirish</h3>
+
+{% if user.is_authenticated %}
+
+<form method="post"
+      action="{% url 'save_comment' food.id %}">
+
+{% csrf_token %}
+
+{{ form.as_p }}
+
+<button class="btn btn-primary">
+    Yuborish
+</button>
+
+</form>
+
+{% else %}
+
+<div class="alert alert-warning">
+    Izoh yozish uchun login qiling.
+</div>
+
+{% endif %}
+
+<hr>
+
+<h3>📝 Izohlar</h3>
+
+{% for comment in comments %}
+
+<div class="card mb-3 shadow-sm">
+
+<div class="card-body">
+
+    <h6 class="text-primary">
+        {{ comment.user.username }}
+    </h6>
+
+    <p>
+        {{ comment.text }}
+    </p>
+
+</div>
+
+</div>
+
+{% empty %}
+
+<div class="alert alert-secondary">
+    Hozircha izohlar mavjud emas.
+</div>
+
+{% endfor %}
+
+{% endblock %}

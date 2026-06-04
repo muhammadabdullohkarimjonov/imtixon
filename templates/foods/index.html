@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h1 class="text-center">🍽️ Oshxona Menyusi</h1>
+    </div>
+</div>
+
+<div class="mb-4">
+
+<a href="{% url 'home' %}" class="btn btn-dark">
+    Barchasi
+</a>
+
+{% for category in categories %}
+    <a href="{% url 'food_by_category' category.id %}"
+       class="btn btn-outline-primary">
+        {{ category.name }}
+    </a>
+{% endfor %}
+
+</div>
+
+<div class="mb-4">
+
+<a href="?sort=asc" class="btn btn-success">
+    Arzondan qimmatga
+</a>
+
+<a href="?sort=desc" class="btn btn-danger">
+    Qimmatdan arzonga
+</a>
+
+</div>
+
+<div class="row">
+
+{% for food in foods %}
+
+<div class="col-md-4 mb-4">
+
+    <div class="card shadow h-100">
+
+        <img src="{{ food.image.url }}"
+             class="card-img-top"
+             style="height:250px; object-fit:cover;">
+
+        <div class="card-body">
+
+            <h4>{{ food.name }}</h4>
+
+            <h5 class="text-success">
+                {{ food.price }} so'm
+            </h5>
+
+            <p>
+                {{ food.description|truncatewords:10 }}
+            </p>
+
+        </div>
+
+        <div class="card-footer">
+
+            <a href="{% url 'food_detail' food.id %}"
+               class="btn btn-primary w-100">
+
+                Batafsil
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}
